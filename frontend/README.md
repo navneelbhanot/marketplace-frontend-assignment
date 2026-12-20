@@ -59,12 +59,12 @@ Nice to have, all included:
 
 ```
 src/
-├── components/      Reusable UI: Navbar, ProductCard, CartItem, ProtectedRoute, Loader, ErrorMessage...
+├── components/      Reusable UI: Navbar, ProductCard, ProductFilters, AddToCart, Price, CartItem, OrderSummary, ProtectedRoute...
 ├── pages/           One file per route: Login, Products, ProductDetail, Cart, Orders, Profile, NotFound
 ├── context/         AuthProvider and CartProvider
 ├── hooks/           useAuth, useCart, useFetch, useDebouncedValue
 ├── services/api.js  The only module that talks to the API
-├── utils/           Formatting, error messages, category helpers, storage
+├── utils/           Formatting, error messages, category helpers, order totals, storage
 ├── App.jsx          Route table
 └── main.jsx         Entry point and providers
 ```
@@ -75,6 +75,7 @@ src/
 - **One API module.** Components never call axios directly. `services/api.js` attaches the token, unwraps the `{ success, data }` envelope and reports 401s.
 - **Product detail shape.** The brief documents `data.product`, the API returns the product directly under `data`. The client accepts both.
 - **Category filter runs in the browser.** The API filter matches a single category id, so choosing "Electronics" would hide Smartphones and Laptops. The client filters by the category and its descendants instead. Search and sort still run on the server.
+- **Order totals are estimated in one place.** The API has no pricing endpoint, so `utils/order.js` mirrors its tax and shipping values for the cart summary. A test pins them to a known backend order.
 - **Image fallback.** The mock data points at a placeholder host that no longer resolves, so `ProductImage` renders a neutral tile when an image fails.
 - **Requests are cancellable.** `useFetch` aborts the previous request when its inputs change, so a slow response cannot overwrite a newer one.
 - **Token in `localStorage`** as the brief asks. For a production app an httpOnly cookie would be the safer choice.

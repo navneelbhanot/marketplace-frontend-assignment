@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { categoryWithDescendants, toCategoryOptions } from './categories';
 import { getErrorMessage } from './errors';
 import { discountPercent, formatDate, formatPrice } from './format';
+import { estimateOrderTotals } from './order';
 
 const categories = [
   { id: 'cat-1', name: 'Electronics', parentId: null },
@@ -52,5 +53,12 @@ describe('categories', () => {
       { id: 'cat-8', name: 'Android', depth: 2 },
       { id: 'cat-2', name: 'Clothing', depth: 0 },
     ]);
+  });
+});
+
+describe('estimateOrderTotals', () => {
+  it('matches the totals the API produces for an order', () => {
+    // Same figures as mock order-1 in the backend: 1199.98 + 8% tax + 15.99 shipping.
+    expect(estimateOrderTotals(1199.98)).toEqual({ subtotal: 1199.98, tax: 96, shipping: 15.99, total: 1311.97 });
   });
 });

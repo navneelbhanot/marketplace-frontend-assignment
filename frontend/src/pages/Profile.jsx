@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import ErrorMessage from '../components/ErrorMessage';
 import Loader from '../components/Loader';
+import SpecList from '../components/SpecList';
 import { useAuth } from '../hooks/useAuth';
 import { useFetch } from '../hooks/useFetch';
 import { getProfile, updateProfile } from '../services/api';
@@ -81,18 +82,15 @@ export default function Profile() {
       <div className="profile-layout">
         <div className="card">
           <h2>{profile.firstName} {profile.lastName}</h2>
-          <dl className="specs">
-            <div><dt>Email</dt><dd>{profile.email}</dd></div>
-            <div><dt>Role</dt><dd>{profile.role}</dd></div>
-            <div><dt>Phone</dt><dd>{profile.phone || 'Not set'}</dd></div>
-            <div><dt>Member since</dt><dd>{formatDate(profile.createdAt)}</dd></div>
-            {address && (
-              <div>
-                <dt>Address</dt>
-                <dd>{[address.street, address.city, address.state, address.zipCode, address.country].filter(Boolean).join(', ')}</dd>
-              </div>
-            )}
-          </dl>
+          <SpecList
+            items={[
+              ['Email', profile.email],
+              ['Role', profile.role],
+              ['Phone', profile.phone || 'Not set'],
+              ['Member since', formatDate(profile.createdAt)],
+              ['Address', address && [address.street, address.city, address.state, address.zipCode, address.country].filter(Boolean).join(', ')],
+            ]}
+          />
         </div>
         <ProfileForm profile={profile} onSaved={handleSaved} />
       </div>

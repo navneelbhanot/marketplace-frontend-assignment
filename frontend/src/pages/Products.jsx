@@ -4,18 +4,11 @@ import EmptyState from '../components/EmptyState';
 import ErrorMessage from '../components/ErrorMessage';
 import Loader from '../components/Loader';
 import ProductCard from '../components/ProductCard';
+import ProductFilters from '../components/ProductFilters';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useFetch } from '../hooks/useFetch';
 import { getCategories, getProducts } from '../services/api';
 import { categoryWithDescendants, toCategoryOptions } from '../utils/categories';
-
-const SORT_OPTIONS = [
-  { value: '', label: 'Default' },
-  { value: 'price_asc', label: 'Price: low to high' },
-  { value: 'price_desc', label: 'Price: high to low' },
-  { value: 'rating', label: 'Top rated' },
-  { value: 'newest', label: 'Newest' },
-];
 
 export default function Products() {
   // Filters live in the URL so a filtered view can be refreshed, shared and navigated back to.
@@ -68,7 +61,6 @@ export default function Products() {
     return list.filter((product) => ids.has(product.categoryId));
   }, [products.data, categories.data, category]);
 
-  const hasFilters = Boolean(query || category || sort);
   const clearFilters = () => {
     setSearchInput('');
     setSearchParams({}, { replace: true });
@@ -85,34 +77,16 @@ export default function Products() {
         )}
       </div>
 
-      <form className="filters" role="search" onSubmit={(event) => event.preventDefault()}>
-        <label className="field">
-          <span>Search</span>
-          <input type="search" placeholder="Search products" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} />
-        </label>
-        <label className="field">
-          <span>Category</span>
-          <select value={category} onChange={(event) => setParam('category', event.target.value)}>
-            <option value="">All categories</option>
-            {categoryOptions.map((option) => (
-              <option key={option.id} value={option.id}>
-                {'\u00A0\u00A0'.repeat(option.depth)}{option.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="field">
-          <span>Sort by</span>
-          <select value={sort} onChange={(event) => setParam('sort', event.target.value)}>
-            {SORT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>{option.label}</option>
-            ))}
-          </select>
-        </label>
-        {hasFilters && (
-          <button type="button" className="btn btn-ghost" onClick={clearFilters}>Clear</button>
-        )}
-      </form>
+      <ProductFilters
+        search={searchInput}
+        category={category}
+        sort={sort}
+        categoryOptions={categoryOptions}
+        onSearchChange={setSearchInput}
+        onCategoryChange={(value) => setParam('category', value)}
+        onSortChange={(value) => setParam('sort', value)}
+        onClear={clearFilters}
+      />
 
       <ErrorMessage message={products.error} onRetry={products.retry} />
       {products.loading && !products.data && <Loader label="Loading products" />}
@@ -120,7 +94,7 @@ export default function Products() {
       {products.data && visibleProducts.length === 0 && (
         <EmptyState title="No products found">
           <p className="muted">Try a different search or clear the filters.</p>
-          {hasFilters && <button type="button" className="btn" onClick={clearFilters}>Clear filters</button>}
+          <button type="button" className="btn" onClick={clearFilters}>Clear filters</button>
         </EmptyState>
       )}
 

@@ -4,15 +4,11 @@ import CartItem from '../components/CartItem';
 import EmptyState from '../components/EmptyState';
 import ErrorMessage from '../components/ErrorMessage';
 import Loader from '../components/Loader';
+import OrderSummary from '../components/OrderSummary';
 import { useAuth } from '../hooks/useAuth';
 import { useCart } from '../hooks/useCart';
 import { createOrder } from '../services/api';
 import { getErrorMessage } from '../utils/errors';
-import { formatPrice } from '../utils/format';
-
-// Mirrors the API's order maths so the summary matches the order that gets created.
-const TAX_RATE = 0.08;
-const SHIPPING = 15.99;
 
 export default function Cart() {
   const { user } = useAuth();
@@ -62,9 +58,6 @@ export default function Cart() {
     );
   }
 
-  const tax = subtotal * TAX_RATE;
-  const total = subtotal + tax + SHIPPING;
-
   return (
     <section>
       <div className="page-header">
@@ -91,19 +84,7 @@ export default function Cart() {
           </button>
         </div>
 
-        <aside className="card summary" aria-label="Order summary">
-          <h2>Summary</h2>
-          <dl>
-            <div><dt>Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
-            <div><dt>Tax (8%)</dt><dd>{formatPrice(tax)}</dd></div>
-            <div><dt>Shipping</dt><dd>{formatPrice(SHIPPING)}</dd></div>
-            <div className="summary-total"><dt>Total</dt><dd>{formatPrice(total)}</dd></div>
-          </dl>
-          <button type="button" className="btn btn-primary btn-block" disabled={busy} onClick={handleCheckout}>
-            {busy ? 'Working…' : 'Place order'}
-          </button>
-          <p className="muted small">Demo checkout. No payment is taken.</p>
-        </aside>
+        <OrderSummary subtotal={subtotal} busy={busy} onCheckout={handleCheckout} />
       </div>
     </section>
   );
