@@ -4,7 +4,7 @@
 Build a simple React application that integrates with the Marketplace Backend API. Focus on core functionality and clean code.
 
 ## Backend API
-- **Base URL**: `http://localhost:3000/api`
+- **Base URL**: `http://localhost:3001/api` (backend default `PORT`; override via `.env`)
 - **Test Credentials**: 
   - Email: `john.doe@example.com`
   - Password: `password123`
@@ -158,7 +158,7 @@ npm start
 // services/api.js
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api';
+const API_URL = 'http://localhost:3001/api';
 
 const api = axios.create({
   baseURL: API_URL,

@@ -85,7 +85,7 @@ marketplace/
    
    Edit `.env` and set your configuration:
    ```
-   PORT=3000
+   PORT=3001
    NODE_ENV=development
    JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
    JWT_EXPIRES_IN=7d
@@ -101,7 +101,7 @@ marketplace/
    npm run dev
    ```
 
-The server will start on `http://localhost:3000`
+The server will start on `http://localhost:3001`
 
 ## API Endpoints
 
@@ -216,7 +216,7 @@ Add to your `claude_desktop_config.json`:
         "-y",
         "mcp-express-adapter",
         "--host",
-        "http://localhost:3000/mcp/sse"
+        "http://localhost:3001/mcp/sse"
       ]
     }
   }
@@ -224,7 +224,7 @@ Add to your `claude_desktop_config.json`:
 ```
 
 #### Other MCP Clients
-Connect to: `http://localhost:3000/mcp/sse`
+Connect to: `http://localhost:3001/mcp/sse`
 
 ## Mock Data
 
@@ -249,7 +249,7 @@ All users have the same password: `password123`
 
 ### Register User
 ```bash
-curl -X POST http://localhost:3000/api/auth/register \
+curl -X POST http://localhost:3001/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{
     "email": "newuser@example.com",
@@ -262,7 +262,7 @@ curl -X POST http://localhost:3000/api/auth/register \
 
 ### Login
 ```bash
-curl -X POST http://localhost:3000/api/auth/login \
+curl -X POST http://localhost:3001/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "email": "john.doe@example.com",
@@ -272,12 +272,12 @@ curl -X POST http://localhost:3000/api/auth/login \
 
 ### Get Products (with filters)
 ```bash
-curl "http://localhost:3000/api/products?category=cat-6&featured=true&sort=price_asc&page=1&limit=10"
+curl "http://localhost:3001/api/products?category=cat-6&featured=true&sort=price_asc&page=1&limit=10"
 ```
 
 ### Create Order (requires auth token)
 ```bash
-curl -X POST http://localhost:3000/api/orders \
+curl -X POST http://localhost:3001/api/orders \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN_HERE" \
   -d '{
